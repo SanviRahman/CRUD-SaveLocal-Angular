@@ -1,0 +1,39 @@
+<div class="container">
+  <h2>Update User</h2>
+
+  <div *ngIf="loading" class="loading">
+    {{ id ? 'Loading user data...' : 'Updating user...' }}
+  </div>
+
+  <div *ngIf="!loading">
+    <form #updateForm="ngForm" (ngSubmit)="onSubmit(updateForm)">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input id="name" name="name" type="text" [(ngModel)]="name" #nameInput="ngModel" required minlength="2"
+          placeholder="Enter name" class="form-control" />
+        <div *ngIf="nameInput.invalid && nameInput.touched" class="error-message">
+          <div *ngIf="nameInput.errors?.['required']">*Name is required</div>
+          <div *ngIf="nameInput.errors?.['minlength']">
+            *Name must be at least 2 characters long
+          </div>
+        </div>
+      </div>
+      
+      <pre></pre>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" #emailInput="ngModel" required email
+          placeholder="Enter email" class="form-control" />
+        <div *ngIf="emailInput.invalid && emailInput.touched" class="error-message">
+          <div *ngIf="emailInput.errors?.['required']">*Email is required</div>
+          <div *ngIf="emailInput.errors?.['email']">*Please enter a valid email address</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>

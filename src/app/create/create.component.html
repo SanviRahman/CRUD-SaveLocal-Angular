@@ -1,0 +1,39 @@
+<p>Create User:</p>
+
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+  <div>
+    <label for="name">Name:</label>
+    <input
+      id="name"
+      name="name"
+      [(ngModel)]="name"
+      #namee="ngModel"
+      required
+      placeholder="Name"
+    />
+    <div *ngIf="namee.invalid && namee.touched" style="color: red;">
+      <p *ngIf="namee.errors?.['required']">*Name is Required.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;">
+    <label for="email">Email:</label>
+    <input
+      id="email"
+      name="email"
+      [(ngModel)]="email"
+      #emaill="ngModel"
+      required
+      email
+      placeholder="Email"
+    />
+    <div *ngIf="emaill.invalid && emaill.touched" style="color: red;">
+      <p *ngIf="emaill.errors?.['required']">*Email is Required.</p>
+      <p *ngIf="emaill.errors?.['email']">*Invalid Email Format.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;">
+    <button type="submit" [disabled]="myForm.invalid">Submit</button>
+  </div>
+</form>

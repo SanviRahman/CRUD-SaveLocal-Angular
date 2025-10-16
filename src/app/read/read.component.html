@@ -1,0 +1,24 @@
+<h2>Create User:</h2>
+<div>
+    <table border="1 px solid">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <!-- Update Button -->
+            <a [routerLink]="['/update', user.id]" style="margin-right: 10px; text-decoration: none;">Update</a>
+            <!-- Delete Button -->
+            <a [routerLink]="['/delete', user.id]" style="text-decoration: none;">| Delete</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+</div>
